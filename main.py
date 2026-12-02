@@ -1,18 +1,18 @@
-"""Write the warning label for humans to /output/entry.txt."""
+"""Emit the human warning label to /output/entry.txt."""
 
-import os
+from pathlib import Path
 
-LINE = "Warning: requires eight hours of sleep, runs on five, and calls the resulting mood a personality."
+LABEL = "Warning: requires eight hours of sleep, runs on five, and calls the resulting mood a personality."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
-    os.chmod("/output", 0o755)
-    os.chmod(path, 0o644)
+def emit() -> Path:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(LABEL + "\n", encoding="utf-8")
+    target.parent.chmod(0o755)
+    target.chmod(0o644)
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    emit()
